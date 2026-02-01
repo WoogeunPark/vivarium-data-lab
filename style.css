@@ -380,6 +380,28 @@ form button[type="submit"]:hover {
     font-weight: 700;
 }
 
+/* Tab Content Visibility */
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+    animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(2px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
 /* Empty State */
 .empty-state {
     grid-column: 1/-1;
@@ -407,6 +429,98 @@ form button[type="submit"]:hover {
 }
 
 /* ... rest of rc styles are good, just ensure font inheritance ... */
-.rc-content {
-    font-family: 'Pretendard', sans-serif;
+/* Weight List in Modal */
+.weight-list {
+    max-height: 300px;
+    overflow-y: auto;
+    margin-bottom: 1rem;
+    padding-right: 5px;
+}
+
+.weight-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px;
+    border-bottom: 1px solid #f3f4f6;
+}
+
+.weight-item:last-child {
+    border-bottom: none;
+}
+
+.weight-item label {
+    margin: 0;
+    font-weight: 500;
+}
+
+.weight-item input {
+    width: 100px;
+    margin: 0;
+    padding: 8px;
+    text-align: right;
+}
+
+.helper-text {
+    font-size: 0.85rem;
+    color: #6b7280;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+/* Env Input Styles */
+.env-header-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 0 10px 5px;
+    font-size: 0.8rem;
+    color: #6b7280;
+    font-weight: bold;
+}
+
+.env-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 10px;
+    border-bottom: 1px solid #f3f4f6;
+    gap: 5px;
+}
+
+.env-item .date-label {
+    width: 60px;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.env-input-group {
+    display: flex;
+    gap: 3px;
+    align-items: center;
+}
+
+.env-item input {
+    width: 50px;
+    margin: 0;
+    padding: 6px;
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+/* Mini Chart Container - Taller to fit two or just Stacked */
+.mini-chart-container {
+    height: 140px;
+    width: 100%;
+    margin-top: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    overflow: hidden;
+    /* Prevent explosion */
+}
+
+.chart-row {
+    flex: 1;
+    width: 100%;
+    position: relative;
 }

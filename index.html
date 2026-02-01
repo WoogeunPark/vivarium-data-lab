@@ -89,7 +89,14 @@
                         <!-- populated dynamically -->
                     </select>
                 </label>
-                <label>해칭/식재일: <input type="date" id="petDate" required></label>
+                <label>해칭/생일: <input type="date" id="petHatchDate" required></label>
+
+                <div style="display: flex; align-items: center; gap: 8px; margin: 10px 0 5px;">
+                    <label style="margin: 0; flex-grow: 1;">입양/식재일:</label>
+                    <input type="checkbox" id="sameDateCheck" style="width: auto; margin: 0;">
+                    <span style="font-size: 0.9rem; color: #666;">해칭일과 동일</span>
+                </div>
+                <input type="date" id="petAdoptDate" required>
                 <label>사진 (선택): <input type="file" id="petImage" accept="image/*"></label>
                 <button type="submit">등록하기</button>
             </form>
@@ -110,17 +117,25 @@
             </div>
 
             <div id="tabWeight" class="tab-content active">
+                <p class="helper-text">최근 10개월의 월별 무게를 기록하세요.</p>
                 <form id="weightForm">
-                    <label>날짜: <input type="date" id="wDate" required></label>
-                    <label>무게 (g): <input type="number" id="wValue" step="0.1" required></label>
+                    <div id="weightInputsContainer" class="weight-list">
+                        <!-- Dynamic inputs will be injected here -->
+                    </div>
                     <button type="submit">저장</button>
                 </form>
             </div>
             <div id="tabEnv" class="tab-content">
+                <p class="helper-text">최근 10일의 온습도(최저/최고)를 기록하세요.</p>
                 <form id="envForm">
-                    <label>날짜: <input type="date" id="eDate" required></label>
-                    <label>온도 (℃): <input type="number" id="eTemp" step="0.1" required></label>
-                    <label>습도 (%): <input type="number" id="eHumid" step="1" required></label>
+                    <div class="env-header-row">
+                        <span>날짜</span>
+                        <span>온도(℃) <small>최저/최고</small></span>
+                        <span>습도(%) <small>최저/최고</small></span>
+                    </div>
+                    <div id="envInputsContainer" class="weight-list">
+                        <!-- Dynamic inputs injected here -->
+                    </div>
                     <button type="submit">저장</button>
                 </form>
             </div>
