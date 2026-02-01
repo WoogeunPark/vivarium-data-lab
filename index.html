@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vivarium Data Lab</title>
+    <!-- CDNs -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <img src="images/logo.svg" alt="Vivarium Data Lab" style="height: 60px;">
+        </div>
+    </header>
+
+    <main>
+        <!-- Top Controls -->
+        <section class="controls">
+            <h2 class="section-title">My Collection</h2>
+            <button class="add-btn" id="addPetBtn">
+                <span>+</span> 등록하기
+            </button>
+        </section>
+
+        <!-- Dashboard: List of Pets -->
+        <section id="dashboard" class="dashboard-grid">
+            <!-- Cards will be injected here -->
+        </section>
+    </main>
+
+    <!-- Hidden Report Card Template (9:16 Ratio) -->
+    <div id="reportCardTemplate" class="report-card-hidden">
+        <div class="rc-image-container">
+            <img id="rcImage" src="" alt="Pet Image">
+        </div>
+        <div class="rc-content">
+            <div class="rc-header">
+                <h2 id="rcName">Pet Name</h2>
+                <p id="rcSpecies">Species Name</p>
+                <div class="rc-stats">
+                    <span id="rcDday">D+100</span>
+                    <span id="rcWeight">45g</span>
+                </div>
+            </div>
+            <div class="rc-charts">
+                <div class="chart-wrapper">
+                    <canvas id="rcWeightChart"></canvas>
+                </div>
+                <!-- Environment Chart could be separate or combined, for report card simple weight might be enough or both small -->
+                <div class="chart-wrapper">
+                    <canvas id="rcEnvChart"></canvas>
+                </div>
+            </div>
+            <div class="rc-footer">
+                <div class="rc-food">
+                    <h3>FAVORITE FOOD</h3>
+                    <p id="rcFood">Cricket</p>
+                </div>
+                <div id="rcQrcode" class="rc-qrcode"></div>
+            </div>
+            <div class="rc-branding">Vivarium Data Lab</div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+
+    <!-- Add Pet Modal -->
+    <div id="addPetModal" class="modal">
+        <div class="modal-content">
+            <span class="close" data-modal="addPetModal">&times;</span>
+            <h2>새로운 생물 등록</h2>
+            <form id="addPetForm">
+                <label>이름: <input type="text" id="petName" required></label>
+                <label>종류:
+                    <select id="petSpeciesCategory">
+                        <option value="reptile">파충류</option>
+                        <option value="plant">식물</option>
+                    </select>
+                    <select id="petSpecies" required>
+                        <!-- populated dynamically -->
+                    </select>
+                </label>
+                <label>해칭/식재일: <input type="date" id="petDate" required></label>
+                <label>사진 (선택): <input type="file" id="petImage" accept="image/*"></label>
+                <button type="submit">등록하기</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Log Modal -->
+    <div id="logModal" class="modal">
+        <div class="modal-content">
+            <span class="close" data-modal="logModal">&times;</span>
+            <h2 id="logModalTitle">기록 추가</h2>
+            <input type="hidden" id="currentPetId">
+
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="tabWeight">성장 (무게)</button>
+                <button class="tab-btn" data-tab="tabEnv">환경 (온습도)</button>
+                <button class="tab-btn" data-tab="tabFood">먹이</button>
+            </div>
+
+            <div id="tabWeight" class="tab-content active">
+                <form id="weightForm">
+                    <label>날짜: <input type="date" id="wDate" required></label>
+                    <label>무게 (g): <input type="number" id="wValue" step="0.1" required></label>
+                    <button type="submit">저장</button>
+                </form>
+            </div>
+            <div id="tabEnv" class="tab-content">
+                <form id="envForm">
+                    <label>날짜: <input type="date" id="eDate" required></label>
+                    <label>온도 (℃): <input type="number" id="eTemp" step="0.1" required></label>
+                    <label>습도 (%): <input type="number" id="eHumid" step="1" required></label>
+                    <button type="submit">저장</button>
+                </form>
+            </div>
+            <div id="tabFood" class="tab-content">
+                <form id="foodForm">
+                    <label>날짜: <input type="date" id="fDate" required></label>
+                    <label>먹이 종류: <input type="text" id="fBrand" required placeholder="예: 슈퍼푸드, 귀뚜라미"></label>
+                    <label>기호도 (1-5): <input type="number" id="fRating" min="1" max="5" value="5"></label>
+                    <button type="submit">저장</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
